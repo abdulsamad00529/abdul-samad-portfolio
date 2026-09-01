@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css?v=3">
-<link rel="stylesheet" href="css/animations.css?v=3">
-<link rel="stylesheet" href="css/responsive.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/animations.css?v=4">
+<link rel="stylesheet" href="css/responsive.css?v=4">
 
 <script type="application/ld+json">
 {
@@ -82,7 +82,8 @@
 <main id="main">
 
   <!-- ============================================================ HERO -->
-  <section style="padding-top:calc(var(--space-2xl) + 20px); padding-bottom: var(--space-lg);">
+  <section id="hero" style="padding-top:calc(var(--space-2xl) + 20px); padding-bottom: var(--space-lg); position:relative;">
+    <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap">
       <div class="two-col" style="display:grid; grid-template-columns: 1.3fr 0.9fr; gap: 56px; align-items:center;">
         <div class="hero-in">
@@ -90,8 +91,8 @@
           <h1 class="display-1" style="margin-top:20px;">Systems that ship,<br>not just demos.</h1>
           <p class="lede" style="margin-top:26px;">I ship complete, production systems rather than demos: model, backend, deployment, and the interface a real user actually touches. Based in Rawalpindi, Pakistan.</p>
           <div style="display:flex; gap:14px; margin-top:38px; flex-wrap:wrap;">
-            <a class="btn btn-primary" href="projects.html">View Case Studies</a>
-            <a class="btn btn-outline" href="contact.html">Get in Touch</a>
+            <a class="btn btn-primary btn-magnetic" href="projects.html">View Case Studies</a>
+            <a class="btn btn-outline btn-magnetic" href="contact.html">Get in Touch</a>
           </div>
           <div style="display:flex; gap:26px; margin-top:44px; flex-wrap:wrap;">
             <a class="link-arrow mono-tag" href="https://github.com/abdulsamad00529" target="_blank" rel="noopener">
@@ -113,11 +114,15 @@
           </div>
         </div>
       </div>
-      <div class="reveal" style="display:flex; justify-content:center; margin-top:56px;">
-        <svg class="scroll-cue" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" style="color:var(--text-faint);" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
-      </div>
+      <a href="#next-section" class="scroll-cue-link reveal" aria-label="Scroll to see more" style="display:flex; justify-content:center; margin-top:56px;">
+        <span class="scroll-cue-mouse">
+          <span class="scroll-cue-dot"></span>
+        </span>
+      </a>
     </div>
   </section>
+
+  <div id="next-section" style="scroll-margin-top: 90px;"></div>
 
   <!-- ============================================================ MARQUEE STRIP -->
   <section style="padding: var(--space-sm) 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); overflow:hidden;">
@@ -267,7 +272,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=3"></script>
-<script src="js/animations.js?v=3"></script>
+<script src="js/main.js?v=4"></script>
+<script src="js/animations.js?v=4"></script>
 </body>
 </html>

@@ -84,6 +84,33 @@
     });
   }
 
+  /* ---- hero cursor-following spotlight ---- */
+  var heroSection = document.getElementById("hero");
+  if (heroSection && !reducedMotion && window.matchMedia("(hover: hover)").matches) {
+    heroSection.addEventListener("mousemove", function (e) {
+      var rect = heroSection.getBoundingClientRect();
+      var mx = ((e.clientX - rect.left) / rect.width) * 100;
+      var my = ((e.clientY - rect.top) / rect.height) * 100;
+      heroSection.style.setProperty("--mx", mx + "%");
+      heroSection.style.setProperty("--my", my + "%");
+    });
+  }
+
+  /* ---- magnetic pull on opted-in buttons ---- */
+  if (!reducedMotion && window.matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".btn-magnetic").forEach(function (btn) {
+      btn.addEventListener("mousemove", function (e) {
+        var rect = btn.getBoundingClientRect();
+        var mx = (e.clientX - rect.left - rect.width / 2) * 0.25;
+        var my = (e.clientY - rect.top - rect.height / 2) * 0.35;
+        btn.style.transform = "translate(" + mx + "px, " + my + "px)";
+      });
+      btn.addEventListener("mouseleave", function () {
+        btn.style.transform = "";
+      });
+    });
+  }
+
   /* ---- keyboard escape closes mobile menu ---- */
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && mobileMenu && mobileMenu.classList.contains("open")) {

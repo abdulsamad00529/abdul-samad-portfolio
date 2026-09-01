@@ -31,7 +31,7 @@ A premium, multi-page portfolio built on real production work: a live e-commerce
 4. **Projects**: five flagship case studies plus a filterable grid of open source repos
 5. **Skills**: eight categories (languages, AI/ML, LLMs and agents, backend, databases, infrastructure, integrations, tools)
 6. **Education & Certifications**: full academic history plus verified certificate links
-7. **Contact**: email, phone, GitHub, LinkedIn, and a form ready to connect to a backend
+7. **Contact**: email, phone, GitHub, LinkedIn, and a working contact form (FormSubmit.co)
 
 ---
 
@@ -118,11 +118,9 @@ portfolio/
 
 ## Things still needed
 
-1. **Résumé PDF**: add it at `assets/Abdul-Samad-Resume.pdf`. Every download button already points there.
-2. **Contact form backend**: `contact.html` posts to a placeholder Formspree URL. Sign up at formspree.io, create a form, and replace `YOUR_FORM_ID` in the form's `action` attribute. The email and phone links work regardless.
-3. **DeepLearning.AI certificate link**: the Prompt Engineering credential on the Education page needs a public verification URL.
-4. **Gym Management System repo link**: the case study references a GitHub repo that isn't linked yet, send the URL and it'll be wired in.
-5. **OG cover image**: `index.html` references `assets/images/og-cover.png` for social previews (1200x630px). Add one or remove the `og:image` and `twitter:image` tags.
+1. **DeepLearning.AI certificate link**: the Prompt Engineering credential on the Education page needs a public verification URL.
+2. **Gym Management System repo link**: the case study references a GitHub repo that isn't linked yet, send the URL and it'll be wired in.
+3. **OG cover image**: `index.html` references `assets/images/og-cover.png` for social previews (1200x630px). Add one or remove the `og:image` and `twitter:image` tags.
 
 ---
 
