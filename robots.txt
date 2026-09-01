@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdulsamad00529.github.io/abdul-samad-portfolio/sitemap.xml

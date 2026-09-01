@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects: Abdul Samad</title>
+<meta name="description" content="Case studies and open-source projects by Abdul Samad across AI/ML, computer vision, and full-stack automation, including INFILOFT, AI Employee OS, and a multi-camera surveillance system.">
+<link rel="canonical" href="https://abdulsamad00529.github.io/abdul-samad-portfolio/projects.html">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<style>
+  .filter-row { display:flex; gap:10px; flex-wrap:wrap; margin-top: var(--space-sm); }
+  .filter-btn {
+    padding:9px 18px; border-radius:var(--r-pill); border:1px solid var(--border-strong);
+    font-size:0.85rem; color:var(--text-dim); transition:.25s var(--ease);
+  }
+  .filter-btn:hover { border-color:var(--accent-line); color:var(--text); }
+  .filter-btn.active { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .flagship-card { scroll-margin-top: 110px; }
+  .project-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .cs-list { margin-top:16px; display:flex; flex-direction:column; gap:9px; }
+  .cs-list li { color:var(--text-dim); font-size:0.94rem; padding-left:16px; position:relative; max-width:75ch; }
+  .cs-list li::before { content:"·"; position:absolute; left:0; color:var(--accent); font-size:1.2em; line-height:1; }
+</style>
+</head>
+<body class="page-enter">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-nav">
+  <div class="wrap nav-row">
+    <a href="index.html" class="brand"><img src="assets/icons/mark.svg" alt="" width="28" height="28" style="color:var(--accent)">Abdul Samad</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="experience.html">Experience</a>
+      <a href="projects.html">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="education.html">Education</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="nav-cta desktop-only" href="assets/Abdul-Samad-Resume.pdf" download>Resume ↓</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="experience.html">Experience</a>
+    <a href="projects.html">Projects</a>
+    <a href="skills.html">Skills</a>
+    <a href="education.html">Education</a>
+    <a href="contact.html">Contact</a>
+    <a class="btn btn-primary mm-cta" href="assets/Abdul-Samad-Resume.pdf" download>Download Résumé</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section style="padding-top:calc(var(--space-2xl) + 10px); padding-bottom:var(--space-sm);">
+    <div class="wrap">
+      <span class="eyebrow reveal">Projects</span>
+      <h1 class="display-1 reveal" style="margin-top:18px; max-width:20ch;">Case studies & code.</h1>
+      <p class="lede reveal" style="margin-top:20px;">Five flagship builds I'd stake my name on, plus the open-source repos behind them.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ FLAGSHIP CASE STUDIES -->
+  <section style="padding-top:0;">
+    <div class="wrap" style="display:flex; flex-direction:column; gap:22px;">
+
+      <article id="infiloft" class="card flagship-card reveal" style="padding:var(--space-md);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
+          <div>
+            <span class="kicker-num">01 / Full-Stack · Live Production</span>
+            <h2 class="display-3" style="margin-top:12px;">INFILOFT</h2>
+          </div>
+          <a class="btn btn-outline" href="https://infiloft.com" target="_blank" rel="noopener">Visit Live Site ↗</a>
+        </div>
+        <p style="color:var(--text-dim); margin-top:20px; font-size:0.96rem; max-width:75ch;">Luxury fashion and jewellery e-commerce platform, live in production at infiloft.com with real customer payments, not a portfolio demo.</p>
+        <ul class="cs-list">
+          <li>Architected and deployed the full stack on a self-managed Hostinger VPS: Django backend, two Next.js applications (customer storefront and admin panel), PostgreSQL, Redis, Nginx, Gunicorn, and PM2, with SSL and DNS fully configured end to end.</li>
+          <li>Implemented a JazzCash/EasyPaisa manual-transfer payment flow with cash-on-delivery priority, tailored to real local buyer behavior, plus Google OAuth for customer authentication.</li>
+          <li>Sole engineer: architecture, backend, both frontends, infrastructure, and ongoing operations.</li>
+        </ul>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:18px;">
+          <span class="tag">Django</span><span class="tag">Next.js × 2</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Nginx</span><span class="tag">Gunicorn</span><span class="tag">PM2</span><span class="tag">Google OAuth</span>
+        </div>
+      </article>
+
+      <article id="ai-employee-os" class="card flagship-card reveal" style="padding:var(--space-md);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
+          <div>
+            <span class="kicker-num">02 / Agentic AI · Automation</span>
+            <h2 class="display-3" style="margin-top:12px;">AI Employee OS</h2>
+          </div>
+          <a class="btn btn-outline" href="https://github.com/abdulsamad00529/AI-Employee-OS" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <p style="color:var(--text-dim); margin-top:20px; font-size:0.96rem; max-width:75ch;">A full agentic business-operations platform built in a 14-day sprint, designed to hand small businesses a digital employee for CRM, invoicing, and communication.</p>
+        <ul class="cs-list">
+          <li>Multi-persona AI employees that parse natural-language instructions via Groq Llama 3.3 70B.</li>
+          <li>Generate PDF quotations and invoices with a transactional rollback pattern.</li>
+          <li>Integrate Gmail, WhatsApp (Meta Cloud API), and Google Calendar, transcribe voice notes with AssemblyAI, and OCR documents with tesseract.js.</li>
+          <li>Scheduled reminders run through n8n, all behind an authenticated Next.js dashboard with MFA.</li>
+        </ul>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:18px;">
+          <span class="tag">Node.js / Express</span><span class="tag">Next.js</span><span class="tag">PostgreSQL</span><span class="tag">Groq Llama 3.3</span><span class="tag">WhatsApp Cloud API</span><span class="tag">AssemblyAI</span><span class="tag">n8n</span><span class="tag">Stripe</span>
+        </div>
+      </article>
+
+      <article id="clinic-lead-gen" class="card flagship-card reveal" style="padding:var(--space-md);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
+          <div>
+            <span class="kicker-num">03 / AI Automation · Client Work</span>
+            <h2 class="display-3" style="margin-top:12px;">Clinic Lead Generation System</h2>
+          </div>
+        </div>
+        <p style="color:var(--text-dim); margin-top:20px; font-size:0.96rem; max-width:75ch;">A self-hosted automation pipeline that fully automates discovery and qualification of 100+ clinic leads per week, without manual outreach.</p>
+        <ul class="cs-list">
+          <li>Self-hosted n8n on Oracle Cloud, orchestrating discovery through the Google Maps/Places API.</li>
+          <li>Groq AI classifies and qualifies each lead automatically.</li>
+          <li>WhatsApp Business Cloud API verifies phone numbers before a lead reaches staff, with results logged to Google Sheets.</li>
+          <li>Two-person build: I owned the AI classification agent and the WhatsApp verification layer.</li>
+        </ul>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:18px;">
+          <span class="tag">n8n</span><span class="tag">Groq</span><span class="tag">Google Maps/Places API</span><span class="tag">WhatsApp Business API</span><span class="tag">Oracle Cloud</span>
+        </div>
+      </article>
+
+      <article id="body-reshaping" class="card flagship-card reveal" style="padding:var(--space-md);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
+          <div>
+            <span class="kicker-num">04 / Full-Stack · Client Work</span>
+            <h2 class="display-3" style="margin-top:12px;">Gym Management System</h2>
+          </div>
+        </div>
+        <p style="color:var(--text-dim); margin-top:20px; font-size:0.96rem; max-width:75ch;">A full gym management application built for Body Reshaping Studio, a real client, running live on-site on the gym's Windows PC.</p>
+        <ul class="cs-list">
+          <li>Integrated a ZKTeco K50 biometric fingerprint device via a custom Python (pyzk) agent running as an NSSM Windows service, streaming attendance events in real time to the web app over Socket.IO.</li>
+          <li>Solved a persistent device-connectivity and COM SDK debugging challenge to get reliable fingerprint enrollment working end to end in production.</li>
+          <li>Sole engineer: hardware integration, backend, and frontend.</li>
+        </ul>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:18px;">
+          <span class="tag">React</span><span class="tag">Node.js / Express</span><span class="tag">PostgreSQL</span><span class="tag">Prisma</span><span class="tag">Socket.IO</span><span class="tag">ZKTeco pyzk</span>
+        </div>
+      </article>
+
+      <article id="fyp-surveillance" class="card flagship-card reveal" style="padding:var(--space-md);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
+          <div>
+            <span class="kicker-num">05 / Computer Vision · Final Year Project</span>
+            <h2 class="display-3" style="margin-top:12px;">AI-Powered Video Surveillance & Analytics System</h2>
+          </div>
+        </div>
+        <p style="color:var(--text-dim); margin-top:20px; font-size:0.96rem; max-width:75ch;">A real-time multi-camera surveillance pipeline for SZABIST Islamabad's final year project, built solo.</p>
+        <ul class="cs-list">
+          <li>YOLOv8 for detection and DeepSORT for multi-object tracking, streamed over WebRTC and served through a Flask backend, running at 15 to 25 FPS on CPU.</li>
+          <li>Event-driven alerting layer that flags anomalous activity automatically, reducing dependence on continuous manual monitoring.</li>
+          <li>Revised the full technical report systematically to close gaps identified in supervisor feedback, tightening methodology and evaluation sections.</li>
+        </ul>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:18px;">
+          <span class="tag">YOLOv8</span><span class="tag">DeepSORT</span><span class="tag">OpenCV</span><span class="tag">Flask</span><span class="tag">WebRTC</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================================================ MORE BUILDS -->
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">More Builds</span>
+        <h2 class="display-2" style="margin-top:16px;">Open-source & applied experiments</h2>
+      </div>
+
+      <div class="filter-row reveal" role="group" aria-label="Filter projects by category">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" data-filter="ai-ml" aria-pressed="false">AI / ML</button>
+        <button class="filter-btn" data-filter="cv" aria-pressed="false">Computer Vision</button>
+        <button class="filter-btn" data-filter="automation" aria-pressed="false">Automation</button>
+        <button class="filter-btn" data-filter="client" aria-pressed="false">Client Work</button>
+      </div>
+
+      <div class="project-grid stagger" style="margin-top:var(--space-md);">
+
+        <div class="project-card card hover-lift" data-cat="ai-ml automation client">
+          <span class="kicker-num">CodeCelix</span>
+          <h3 class="display-3" style="font-size:1.15rem; margin-top:10px;">FashionHub</h3>
+          <p style="color:var(--text-dim); margin-top:8px; font-size:0.88rem;">AI-powered fashion sales assistant on Node.js, MongoDB, and Groq/LangChain, with an n8n automation layer and a React/Tailwind admin dashboard for conversations and orders.</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:14px;"><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">Groq</span></div>
+          <a class="link-arrow mono-tag" style="margin-top:16px;" href="https://github.com/abdulsamad00529/fashion-ai-bot" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="12" height="12"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+        </div>
+
+        <div class="project-card card hover-lift" data-cat="ai-ml automation client">
+          <span class="kicker-num">CodeCelix</span>
+          <h3 class="display-3" style="font-size:1.15rem; margin-top:10px;">ZAIQA: Instagram DM Bot</h3>
+          <p style="color:var(--text-dim); margin-top:8px; font-size:0.88rem;">A Flask bot on the Meta Graph API with a 10-category keyword-matching response engine, taken through webhook verification and Meta App Review to production approval.</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:14px;"><span class="tag">Flask</span><span class="tag">Meta Graph API</span></div>
+          <a class="link-arrow mono-tag" style="margin-top:16px;" href="https://github.com/abdulsamad00529/zaiqa-instagram-dm-bot" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="12" height="12"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+        </div>
+
+        <div class="project-card card hover-lift" data-cat="ai-ml cv">
+          <span class="kicker-num">Vision + LLM</span>
+          <h3 class="display-3" style="font-size:1.15rem; margin-top:10px;">TempoVis</h3>
+          <p style="color:var(--text-dim); margin-top:8px; font-size:0.88rem;">A multimodal time-series reasoning concept using vision-language models to read matplotlib plot images directly, enabling human-expert-style interpretation of time series across any domain via an agentic reasoning loop.</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:14px;"><span class="tag">Vision-Language Models</span><span class="tag">Agentic Loop</span></div>
+          <a class="link-arrow mono-tag" style="margin-top:16px;" href="https://github.com/abdulsamad00529/tempovis" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="12" height="12"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+        </div>
+
+        <div class="project-card card hover-lift" data-cat="ai-ml">
+          <span class="kicker-num">Agentic AI · RAG</span>
+          <h3 class="display-3" style="font-size:1.15rem; margin-top:10px;">Autonomous Research Agent & RAG Chatbot</h3>
+          <p style="color:var(--text-dim); margin-top:8px; font-size:0.88rem;">A LangChain ReAct agent that searches the web via Tavily and generates structured PDF research reports, plus a separate FAISS-backed RAG chatbot that answers questions over PDFs with source-grounded citations.</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:14px;"><span class="tag">LangChain</span><span class="tag">FAISS</span><span class="tag">Groq LLaMA3</span><span class="tag">Tavily</span></div>
+          <div style="display:flex; gap:16px; margin-top:16px;">
+            <a class="link-arrow mono-tag" href="https://github.com/abdulsamad00529/research-agent" target="_blank" rel="noopener">Research Agent <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="12" height="12"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+            <a class="link-arrow mono-tag" href="https://github.com/abdulsamad00529/rag-doc-chatbot" target="_blank" rel="noopener">RAG Chatbot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="12" height="12"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+          </div>
+        </div>
+
+        <div class="project-card card hover-lift" data-cat="ai-ml cv">
+          <span class="kicker-num">Deep Learning</span>
+          <h3 class="display-3" style="font-size:1.15rem; margin-top:10px;">Stock Price Forecaster & Object Detection App</h3>
+          <p style="color:var(--text-dim); margin-top:8px; font-size:0.88rem;">A stacked-LSTM forecaster on live yfinance data generating 30-day price forecasts, and a YOLOv8 detection app covering 80 object categories from image upload or live webcam.</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:14px;"><span class="tag">TensorFlow</span><span class="tag">LSTM</span><span class="tag">YOLOv8</span><span class="tag">Gradio</span></div>
+          <a class="link-arrow mono-tag" style="margin-top:16px;" href="https://github.com/abdulsamad00529/stock-forecaster" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="12" height="12"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+        </div>
+
+        <div class="project-card card hover-lift" data-cat="ai-ml">
+          <span class="kicker-num">NLP · Vision</span>
+          <h3 class="display-3" style="font-size:1.15rem; margin-top:10px;">Sentiment Analyzer, Resume Screener & Caption Generator</h3>
+          <p style="color:var(--text-dim); margin-top:8px; font-size:0.88rem;">A fine-tuned distilBERT sentiment classifier with batch CSV support, a semantic resume-to-JD matcher using sentence-transformers and spaCy NER, and a BLIP-based image captioning tool generating alt-text and hashtags.</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:14px;"><span class="tag">distilBERT</span><span class="tag">spaCy</span><span class="tag">BLIP</span></div>
+          <a class="link-arrow mono-tag" style="margin-top:16px;" href="https://github.com/abdulsamad00529/sentiment-analyzer" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="12" height="12"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div>
+      <div class="brand" style="font-size:1rem;">Abdul Samad</div>
+      <p class="footer-meta" style="margin-top:6px;">AI/ML Engineer · Rawalpindi, Pakistan</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/abdulsamad00529" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/abdulsamad-ai" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:rauf.mughal8930@gmail.com">Email</a>
+    </div>
+    <p class="footer-meta">© <span data-year></span> Abdul Samad. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/projects.js"></script>
+</body>
+</html>
