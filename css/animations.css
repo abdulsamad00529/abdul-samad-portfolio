@@ -96,6 +96,73 @@
 }
 .brand img { animation: spinIn 0.7s var(--ease) both; }
 
+/* pause the marquee while the user is reading it */
+.marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+/* button sheen sweep on hover */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after {
+  content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s var(--ease);
+}
+.btn-primary:hover::after { left: 130%; }
+
+/* gentle scroll cue below the hero */
+@keyframes scrollCueBob {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(8px); opacity: 1; }
+}
+.scroll-cue { animation: scrollCueBob 2.2s ease-in-out infinite; }
+
+/* slow rotating conic ring behind the hero visual */
+@keyframes ringSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.spin-ring {
+  position: absolute; inset: -1px; border-radius: inherit;
+  background: conic-gradient(from 0deg, transparent 0%, var(--accent-line) 12%, transparent 24%, transparent 100%);
+  animation: ringSpin 9s linear infinite;
+  opacity: 0.6;
+}
+
+/* skills page: chip pop-in cascade once the parent card has revealed */
+.chip-row .tag {
+  opacity: 0; transform: translateY(8px) scale(0.94);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.stagger.in .chip-row .tag { opacity: 1; transform: none; }
+.chip-row .tag:hover { border-color: var(--accent-line); color: var(--text); }
+.chip-row .tag:nth-child(1)  { transition-delay: 0.04s; }
+.chip-row .tag:nth-child(2)  { transition-delay: 0.08s; }
+.chip-row .tag:nth-child(3)  { transition-delay: 0.12s; }
+.chip-row .tag:nth-child(4)  { transition-delay: 0.16s; }
+.chip-row .tag:nth-child(5)  { transition-delay: 0.20s; }
+.chip-row .tag:nth-child(6)  { transition-delay: 0.24s; }
+.chip-row .tag:nth-child(7)  { transition-delay: 0.28s; }
+.chip-row .tag:nth-child(8)  { transition-delay: 0.32s; }
+.chip-row .tag:nth-child(9)  { transition-delay: 0.36s; }
+.chip-row .tag:nth-child(10) { transition-delay: 0.40s; }
+.chip-row .tag:nth-child(11) { transition-delay: 0.44s; }
+.chip-row .tag:nth-child(12) { transition-delay: 0.48s; }
+
+/* skills page: category icon settles in with a light rotation, then reacts on hover */
+.skill-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: var(--r-md);
+  background: var(--accent-soft); color: var(--accent);
+  transform: rotate(-8deg) scale(0.8); opacity: 0;
+  transition: transform 0.5s var(--ease), opacity 0.5s var(--ease), background 0.3s var(--ease);
+}
+.stagger.in .skill-icon { transform: none; opacity: 1; }
+.card:hover .skill-icon { transform: rotate(6deg); background: var(--accent); color: var(--on-accent); }
+
+/* number badges (about page strengths) grow slightly on card hover */
+.num-badge { display: inline-block; transition: transform 0.3s var(--ease), color 0.3s var(--ease); }
+.hover-lift:hover .num-badge { transform: scale(1.15); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -103,7 +170,8 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal, .stagger > *, .hero-in > * { opacity: 1 !important; transform: none !important; }
-  .float-mark { animation: none !important; }
+  .reveal, .stagger > *, .hero-in > *, .chip-row .tag, .skill-icon { opacity: 1 !important; transform: none !important; }
+  .float-mark, .spin-ring, .scroll-cue { animation: none !important; }
+  .btn-primary::after { display: none; }
 }
 

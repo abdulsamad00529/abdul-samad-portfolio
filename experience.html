@@ -10,17 +10,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2">
-<link rel="stylesheet" href="css/animations.css?v=2">
-<link rel="stylesheet" href="css/responsive.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/animations.css?v=3">
+<link rel="stylesheet" href="css/responsive.css?v=3">
 <style>
   .timeline { display:flex; flex-direction:column; }
   .timeline-item {
     display:grid; grid-template-columns: 140px 1fr; gap:32px;
     padding: var(--space-md) 0; border-top:1px solid var(--border);
+    transition: padding-left 0.35s var(--ease), border-color 0.35s var(--ease);
   }
+  .timeline-item:hover { padding-left: 8px; border-color: var(--border-strong); }
   .timeline-item:last-child { border-bottom:1px solid var(--border); }
-  .tl-date { font-family:var(--font-mono); font-size:0.82rem; color:var(--text-dim); padding-top:4px; }
+  .tl-date { font-family:var(--font-mono); font-size:0.82rem; color:var(--text-dim); padding-top:4px; display:flex; align-items:flex-start; gap:9px; }
+  .tl-dot { width:7px; height:7px; border-radius:50%; background:var(--accent); margin-top:5px; flex-shrink:0; box-shadow:0 0 0 4px var(--accent-soft); }
   .tl-list { margin-top:14px; display:flex; flex-direction:column; gap:8px; }
   .tl-list li { color:var(--text-dim); font-size:0.94rem; padding-left:16px; position:relative; }
   .tl-list li::before { content:"·"; position:absolute; left:0; color:var(--accent); font-size:1.2em; line-height:1; }
@@ -71,7 +74,7 @@
       <div class="timeline">
 
         <div class="timeline-item reveal">
-          <div class="tl-date">2026<br>Present</div>
+          <div class="tl-date"><span class="tl-dot pulse-dot"></span><span>2026<br>Present</span></div>
           <div>
             <h3 class="display-3" style="font-size:1.3rem;">Software / Automation Intern</h3>
             <p class="mono-tag" style="margin-top:6px;">CodeCelix · Remote</p>
@@ -88,7 +91,7 @@
         </div>
 
         <div class="timeline-item reveal">
-          <div class="tl-date">2026<br>Present</div>
+          <div class="tl-date"><span class="tl-dot pulse-dot"></span><span>2026<br>Present</span></div>
           <div>
             <h3 class="display-3" style="font-size:1.3rem;">ML Engineering Intern</h3>
             <p class="mono-tag" style="margin-top:6px;">FlyRank · Remote</p>
@@ -104,7 +107,7 @@
         </div>
 
         <div class="timeline-item reveal">
-          <div class="tl-date">2025<br>Present</div>
+          <div class="tl-date"><span class="tl-dot pulse-dot"></span><span>2025<br>Present</span></div>
           <div>
             <h3 class="display-3" style="font-size:1.3rem;">Creator & Full-Stack Developer</h3>
             <p class="mono-tag" style="margin-top:6px;">INFILOFT</p>
@@ -120,7 +123,7 @@
         </div>
 
         <div class="timeline-item reveal">
-          <div class="tl-date">2025</div>
+          <div class="tl-date"><span class="tl-dot pulse-dot"></span><span>2025</span></div>
           <div>
             <h3 class="display-3" style="font-size:1.3rem;">Freelance Full-Stack Developer</h3>
             <p class="mono-tag" style="margin-top:6px;">Body Reshaping Studio (client)</p>
@@ -136,7 +139,7 @@
         </div>
 
         <div class="timeline-item reveal">
-          <div class="tl-date">Aug 2026</div>
+          <div class="tl-date"><span class="tl-dot pulse-dot"></span><span>Aug 2026</span></div>
           <div>
             <h3 class="display-3" style="font-size:1.3rem;">Freelance Full-Stack Developer</h3>
             <p class="mono-tag" style="margin-top:6px;">Shafi Autos (client)</p>
@@ -151,7 +154,7 @@
         </div>
 
         <div class="timeline-item reveal">
-          <div class="tl-date">2025<br>2026</div>
+          <div class="tl-date"><span class="tl-dot pulse-dot"></span><span>2025<br>2026</span></div>
           <div>
             <h3 class="display-3" style="font-size:1.3rem;">Final Year Project</h3>
             <p class="mono-tag" style="margin-top:6px;">SZABIST Islamabad</p>
@@ -187,6 +190,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=2"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>

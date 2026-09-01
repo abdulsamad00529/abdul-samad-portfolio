@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css?v=2">
-<link rel="stylesheet" href="css/animations.css?v=2">
-<link rel="stylesheet" href="css/responsive.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/animations.css?v=3">
+<link rel="stylesheet" href="css/responsive.css?v=3">
 
 <script type="application/ld+json">
 {
@@ -107,10 +107,14 @@
         </div>
         <div class="hero-visual reveal" style="display:flex; justify-content:center;">
           <div class="float-mark" style="position:relative; width:100%; max-width:340px; aspect-ratio:1; border:1px solid var(--border); border-radius:var(--r-lg); background:var(--surface); display:grid; place-items:center; overflow:hidden;">
+            <div class="spin-ring"></div>
             <div style="position:absolute; inset:0; background: radial-gradient(circle at 30% 20%, var(--accent-soft), transparent 60%);"></div>
             <img src="assets/icons/mark.svg" alt="Abdul Samad monogram mark" width="180" height="180" style="color:var(--text-dim); position:relative;">
           </div>
         </div>
+      </div>
+      <div class="reveal" style="display:flex; justify-content:center; margin-top:56px;">
+        <svg class="scroll-cue" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" style="color:var(--text-faint);" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
       </div>
     </div>
   </section>
@@ -216,15 +220,15 @@
         <h2 class="display-2" style="margin-top:16px;">Where I build.</h2>
       </div>
       <div class="three-col stagger" style="display:grid; grid-template-columns:repeat(3,1fr); gap:22px;">
-        <div class="card">
+        <div class="card hover-lift">
           <h3 class="display-3" style="font-size:1.2rem;">AI & LLM Systems</h3>
           <p style="color:var(--text-dim); margin-top:10px; font-size:0.92rem;">Agentic tool-calling, RAG pipelines, and natural-language automation with LangChain, Groq, and HuggingFace Transformers.</p>
         </div>
-        <div class="card">
+        <div class="card hover-lift">
           <h3 class="display-3" style="font-size:1.2rem;">Computer Vision</h3>
           <p style="color:var(--text-dim); margin-top:10px; font-size:0.92rem;">Real-time detection and multi-object tracking with YOLOv8, DeepSORT, and OpenCV.</p>
         </div>
-        <div class="card">
+        <div class="card hover-lift">
           <h3 class="display-3" style="font-size:1.2rem;">Full-Stack & Automation</h3>
           <p style="color:var(--text-dim); margin-top:10px; font-size:0.92rem;">Node.js/Express and Next.js products, n8n workflow automation, and self-managed VPS deployment.</p>
         </div>
@@ -263,7 +267,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=2"></script>
-<script src="js/animations.js?v=2"></script>
+<script src="js/main.js?v=3"></script>
+<script src="js/animations.js?v=3"></script>
 </body>
 </html>
