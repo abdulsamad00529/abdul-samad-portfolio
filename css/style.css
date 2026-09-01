@@ -164,6 +164,9 @@ section { padding: var(--space-xl) 0; }
 .nav-toggle span::before { position: absolute; top: -5px; }
 .nav-toggle span::after { position: absolute; top: 5px; }
 
+/* mobile menu is hidden entirely at desktop widths; responsive.css turns it on below 900px */
+.mobile-menu { display: none; }
+
 /* ================================================================ BUTTONS */
 .btn {
   display: inline-flex; align-items: center; gap: 10px;

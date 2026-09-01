@@ -68,6 +68,22 @@
     el.textContent = new Date().getFullYear();
   });
 
+  /* ---- subtle 3D tilt on cards that opt in ---- */
+  if (!reducedMotion && window.matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".tilt-card").forEach(function (card) {
+      card.style.perspective = "800px";
+      card.addEventListener("mousemove", function (e) {
+        var rect = card.getBoundingClientRect();
+        var px = (e.clientX - rect.left) / rect.width - 0.5;
+        var py = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = "rotateY(" + (px * 6) + "deg) rotateX(" + (py * -6) + "deg) translateY(-6px)";
+      });
+      card.addEventListener("mouseleave", function () {
+        card.style.transform = "";
+      });
+    });
+  }
+
   /* ---- keyboard escape closes mobile menu ---- */
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && mobileMenu && mobileMenu.classList.contains("open")) {
