@@ -63,7 +63,7 @@
   });
 
   /* ---- scroll reveal via IntersectionObserver ---- */
-  var revealEls = document.querySelectorAll(".reveal, .stagger");
+  var revealEls = document.querySelectorAll(".reveal, .stagger, .stagger-side");
   if (reducedMotion) {
     revealEls.forEach(function (el) { el.classList.add("in"); });
   } else if ("IntersectionObserver" in window) {

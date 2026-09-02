@@ -8,6 +8,15 @@
 }
 .reveal.in { opacity: 1; transform: none; }
 
+/* directional variants: add alongside .reveal for a from-the-side or
+   zoom entrance instead of the default fade-up, used sparingly for variety */
+.reveal-left { transform: translateX(-32px); }
+.reveal-left.in { transform: none; }
+.reveal-right { transform: translateX(32px); }
+.reveal-right.in { transform: none; }
+.reveal-zoom { transform: scale(0.92); }
+.reveal-zoom.in { transform: none; }
+
 .stagger > * {
   opacity: 0; transform: translateY(20px);
   transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
@@ -22,6 +31,12 @@
 .stagger.in > *:nth-child(8) { transition-delay: 0.44s; }
 .stagger.in > * { opacity: 1; transform: none; }
 .stagger:not(.in) > * { opacity: 0; transform: translateY(20px); }
+
+/* left/right stagger variants: for two-column layouts where each side
+   should visibly arrive from its own edge rather than just rising */
+.stagger-side > *:nth-child(odd)  { opacity: 0; transform: translateX(-28px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.stagger-side > *:nth-child(even) { opacity: 0; transform: translateX(28px);  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.stagger-side.in > * { opacity: 1; transform: none; }
 
 @keyframes fadeIn {
   from { opacity: 0; } to { opacity: 1; }
@@ -97,7 +112,21 @@
 }
 .float-mark { animation: floatY 5s ease-in-out infinite; }
 
-/* nav mark rotates in once on load */
+/* one-time premium text-shine sweep, used sparingly (hero H1 only) so it
+   reads as a special reveal moment rather than a repeated gimmick */
+.text-shine {
+  background: linear-gradient(100deg, var(--text) 40%, #b9c6ff 50%, var(--text) 60%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textShineSweep 1.8s ease 0.6s 1 both;
+}
+@keyframes textShineSweep {
+  from { background-position: 160% 0; }
+  to   { background-position: -60% 0; }
+}
 @keyframes spinIn {
   from { opacity: 0; transform: rotate(-25deg) scale(0.7); }
   to { opacity: 1; transform: none; }
@@ -205,6 +234,15 @@
   }
   .reveal, .stagger > *, .hero-in > *, .chip-row .tag, .skill-icon { opacity: 1 !important; transform: none !important; }
   .float-mark, .spin-ring, .scroll-cue-dot { animation: none !important; }
+  .text-shine {
+    animation: none !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    color: var(--text) !important;
+  }
+  .reveal-left, .reveal-right, .reveal-zoom,
+  .stagger-side > * { transform: none !important; }
   .btn-primary::after { display: none; }
   .hero-glow { display: none; }
 }

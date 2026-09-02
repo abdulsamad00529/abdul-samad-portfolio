@@ -87,9 +87,59 @@
     group.rotation.x = 0.3;
     scene.add(group);
 
+    // faint outer shell for parallax depth, counter-rotates slower than
+    // the main icosahedron so the two read as separate layers in space
+    var outerGeometry = new THREE.IcosahedronGeometry(2.15, 0);
+    var outerEdges = new THREE.EdgesGeometry(outerGeometry);
+    var outerMaterial = new THREE.LineBasicMaterial({
+      color: 0x4d6bfe, transparent: true, opacity: 0.12
+    });
+    var outerShell = new THREE.LineSegments(outerEdges, outerMaterial);
+    scene.add(outerShell);
+
+    // soft glowing core: a camera-facing radial-gradient sprite, standing
+    // in for a light source so the scene reads as lit rather than flat
+    var glowCanvas = document.createElement("canvas");
+    glowCanvas.width = glowCanvas.height = 128;
+    var gctx = glowCanvas.getContext("2d");
+    var grad = gctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    grad.addColorStop(0, "rgba(143,164,255,0.55)");
+    grad.addColorStop(1, "rgba(143,164,255,0)");
+    gctx.fillStyle = grad;
+    gctx.fillRect(0, 0, 128, 128);
+    var glowTexture = new THREE.CanvasTexture(glowCanvas);
+    var glowMaterial = new THREE.SpriteMaterial({
+      map: glowTexture, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+    });
+    var glowSprite = new THREE.Sprite(glowMaterial);
+    glowSprite.scale.set(2.2, 2.2, 1);
+    scene.add(glowSprite);
+
+    // sparse ambient particles drifting in a loose shell around the
+    // network, using the same glow texture for soft, unlit points
+    var particleCount = 36;
+    var particlePositions = new Float32Array(particleCount * 3);
+    for (var p = 0; p < particleCount; p++) {
+      var r = 2.0 + Math.random() * 1.1;
+      var theta = Math.random() * Math.PI * 2;
+      var phi = Math.acos(Math.random() * 2 - 1);
+      particlePositions[p * 3] = r * Math.sin(phi) * Math.cos(theta);
+      particlePositions[p * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      particlePositions[p * 3 + 2] = r * Math.cos(phi);
+    }
+    var particleGeometry = new THREE.BufferGeometry();
+    particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
+    var particleMaterial = new THREE.PointsMaterial({
+      map: glowTexture, size: 0.18, transparent: true, depthWrite: false,
+      blending: THREE.AdditiveBlending, color: 0x4d6bfe, opacity: 0.7
+    });
+    var particles = new THREE.Points(particleGeometry, particleMaterial);
+    scene.add(particles);
+
     var autoSpin = 0.4;
     var targetTiltX = 0.3, currentTiltX = 0.3;
     var targetParallaxY = 0, currentParallaxY = 0;
+    var scrollTilt = 0;
 
     if (canHover) {
       box.addEventListener("mousemove", function (e) {
@@ -103,6 +153,16 @@
         targetTiltX = 0.3; targetParallaxY = 0;
       });
     }
+
+    // scroll-linked tilt: the network tips further forward as the hero
+    // scrolls past, so the 3D object visibly responds to the page itself
+    var heroSection = document.getElementById("hero");
+    window.addEventListener("scroll", function () {
+      if (!heroSection) return;
+      var heroHeight = heroSection.offsetHeight || 1;
+      var progress = Math.min(Math.max(window.scrollY / heroHeight, 0), 1);
+      scrollTilt = progress * 0.5;
+    }, { passive: true });
 
     var running = true;
     document.addEventListener("visibilitychange", function () {
@@ -123,13 +183,19 @@
     }
 
     var firstFrame = true;
+    var t = 0;
     function tick() {
       if (!running) return;
+      t += 0.01;
       currentTiltX += (targetTiltX - currentTiltX) * 0.04;
       currentParallaxY += (targetParallaxY - currentParallaxY) * 0.04;
       autoSpin = (autoSpin + 0.0022) % (Math.PI * 2);
-      group.rotation.x = currentTiltX;
+      group.rotation.x = currentTiltX + scrollTilt;
       group.rotation.y = autoSpin + currentParallaxY;
+      outerShell.rotation.x = -autoSpin * 0.4;
+      outerShell.rotation.y = autoSpin * 0.6;
+      particles.rotation.y = autoSpin * 0.3;
+      glowSprite.scale.setScalar(2.2 + Math.sin(t) * 0.08); // gentle breathing
       renderer.render(scene, camera);
       if (firstFrame) {
         firstFrame = false;
