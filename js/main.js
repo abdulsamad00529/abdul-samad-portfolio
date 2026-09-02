@@ -19,16 +19,36 @@
   /* ---- mobile menu toggle ---- */
   var toggle = document.querySelector(".nav-toggle");
   var mobileMenu = document.querySelector(".mobile-menu");
+  var lockedScrollY = 0;
+
+  function lockBodyScroll() {
+    // plain overflow:hidden doesn't reliably stop background scroll/bounce
+    // on iOS Safari, so pin the body in place and restore the position after
+    lockedScrollY = window.scrollY;
+    document.body.style.position = "fixed";
+    document.body.style.top = "-" + lockedScrollY + "px";
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+  }
+  function unlockBodyScroll() {
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    window.scrollTo(0, lockedScrollY);
+  }
+
   if (toggle && mobileMenu) {
     toggle.addEventListener("click", function () {
       var isOpen = mobileMenu.classList.toggle("open");
       toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      document.body.style.overflow = isOpen ? "hidden" : "";
+      if (isOpen) lockBodyScroll(); else unlockBodyScroll();
     });
     mobileMenu.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", function () {
         mobileMenu.classList.remove("open");
-        document.body.style.overflow = "";
+        toggle.setAttribute("aria-expanded", "false");
+        unlockBodyScroll();
       });
     });
   }
@@ -115,7 +135,8 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && mobileMenu && mobileMenu.classList.contains("open")) {
       mobileMenu.classList.remove("open");
-      document.body.style.overflow = "";
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+      unlockBodyScroll();
     }
   });
 })();

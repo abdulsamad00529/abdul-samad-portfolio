@@ -66,6 +66,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
 }
 img, svg { display: block; max-width: 100%; }
@@ -134,7 +135,7 @@ section { padding: var(--space-xl) 0; }
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-color: var(--border);
 }
-.nav-row { display: flex; align-items: center; gap: 32px; }
+.nav-row { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; row-gap: 10px; }
 .brand {
   font-family: var(--font-display); font-weight: 600; font-size: 1.12rem;
   letter-spacing: -0.01em; flex-shrink: 0;
@@ -145,8 +146,8 @@ section { padding: var(--space-xl) 0; }
   display: flex; gap: 4px; margin-left: auto;
 }
 .nav-links a {
-  padding: 8px 16px; border-radius: var(--r-pill);
-  font-size: 0.89rem; color: var(--text-dim);
+  padding: 8px 13px; border-radius: var(--r-pill);
+  font-size: 0.87rem; color: var(--text-dim);
   transition: color 0.2s var(--ease), background 0.2s var(--ease);
 }
 .nav-links a:hover { color: var(--text); background: var(--surface-2); }
@@ -159,7 +160,7 @@ section { padding: var(--space-xl) 0; }
 }
 .nav-cta:hover { border-color: var(--accent-line); background: var(--accent-soft); }
 .nav-toggle {
-  display: none; width: 38px; height: 38px; border: 1px solid var(--border-strong);
+  display: none; width: 44px; height: 44px; border: 1px solid var(--border-strong);
   border-radius: var(--r-md); place-items: center;
   margin-left: auto;
 }
@@ -169,6 +170,12 @@ section { padding: var(--space-xl) 0; }
 }
 .nav-toggle span::before { position: absolute; top: -5px; }
 .nav-toggle span::after { position: absolute; top: 5px; }
+
+/* hamburger morphs into an X when the mobile menu is open, driven by the
+   aria-expanded state the JS already sets, so no extra class bookkeeping */
+.nav-toggle[aria-expanded="true"] span { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
 
 /* mobile menu is hidden entirely at desktop widths; responsive.css turns it on below 900px */
 .mobile-menu { display: none; }

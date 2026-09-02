@@ -46,7 +46,7 @@
 
 .tilt-card { transition: transform 0.35s var(--ease), border-color 0.35s var(--ease); transform-style: preserve-3d; will-change: transform; }
 
-.link-arrow { display: inline-flex; align-items: center; gap: 6px; }
+.link-arrow { display: inline-flex; align-items: center; gap: 6px; padding: 5px 0; }
 .link-arrow svg { transition: transform 0.3s var(--ease); }
 .link-arrow:hover svg { transform: translate(3px, -3px); }
 
@@ -135,6 +135,7 @@
   opacity: 0; transition: opacity 0.4s var(--ease);
 }
 #hero:hover .hero-glow { opacity: 1; }
+@media (hover: none) { .hero-glow { display: none; } }
 #hero .wrap { position: relative; z-index: 1; }
 
 /* magnetic pull on primary buttons */
