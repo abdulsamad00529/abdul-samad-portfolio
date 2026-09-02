@@ -88,15 +88,20 @@
     el.textContent = new Date().getFullYear();
   });
 
-  /* ---- subtle 3D tilt on cards that opt in ---- */
+  /* ---- subtle 3D tilt on cards that opt in, with a cursor-tracking glass glare ---- */
   if (!reducedMotion && window.matchMedia("(hover: hover)").matches) {
     document.querySelectorAll(".tilt-card").forEach(function (card) {
       card.style.perspective = "800px";
+      var glare = document.createElement("div");
+      glare.className = "tilt-glare";
+      card.appendChild(glare);
       card.addEventListener("mousemove", function (e) {
         var rect = card.getBoundingClientRect();
         var px = (e.clientX - rect.left) / rect.width - 0.5;
         var py = (e.clientY - rect.top) / rect.height - 0.5;
         card.style.transform = "rotateY(" + (px * 6) + "deg) rotateX(" + (py * -6) + "deg) translateY(-6px)";
+        glare.style.setProperty("--gx", ((px + 0.5) * 100) + "%");
+        glare.style.setProperty("--gy", ((py + 0.5) * 100) + "%");
       });
       card.addEventListener("mouseleave", function () {
         card.style.transform = "";
