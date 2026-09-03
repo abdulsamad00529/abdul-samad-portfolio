@@ -13,18 +13,19 @@
 <meta property="og:title" content="Abdul Samad: AI/ML Engineer & Full-Stack Builder">
 <meta property="og:description" content="AI/ML engineer and full-stack builder shipping production systems across machine learning, computer vision, and automation.">
 <meta property="og:url" content="https://abdulsamad00529.github.io/abdul-samad-portfolio/index.html">
-<meta property="og:image" content="https://abdulsamad00529.github.io/abdul-samad-portfolio/assets/images/og-cover.png">
+<meta property="og:image" content="https://abdulsamad00529.github.io/abdul-samad-portfolio/assets/images/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Abdul Samad: AI/ML Engineer & Full-Stack Builder">
 <meta name="twitter:description" content="AI/ML engineer and full-stack builder shipping production systems across machine learning, computer vision, and automation.">
+<meta name="twitter:image" content="https://abdulsamad00529.github.io/abdul-samad-portfolio/assets/images/og-cover.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css?v=8">
-<link rel="stylesheet" href="css/animations.css?v=8">
-<link rel="stylesheet" href="css/responsive.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/animations.css?v=9">
+<link rel="stylesheet" href="css/responsive.css?v=9">
 
 <script type="application/ld+json">
 {
@@ -108,10 +109,10 @@
         </div>
         <div class="hero-visual reveal" style="display:flex; justify-content:center;">
           <div class="float-mark" id="hero3dBox" style="position:relative; width:100%; max-width:340px; aspect-ratio:1; border:1px solid var(--border); border-radius:var(--r-lg); background:var(--surface); display:grid; place-items:center; overflow:hidden;">
-            <div class="spin-ring"></div>
-            <div style="position:absolute; inset:0; background: radial-gradient(circle at 30% 20%, var(--accent-soft), transparent 60%);"></div>
+            <img id="hero3dFallback" src="assets/images/hero-visual.jpg" alt="Abstract illustration of a glowing node network" width="900" height="900" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity 0.4s var(--ease);">
             <canvas id="hero3dCanvas" style="position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity 0.6s var(--ease);" aria-hidden="true"></canvas>
-            <img id="hero3dFallback" src="assets/icons/mark.svg" alt="Abdul Samad monogram mark" width="180" height="180" style="color:var(--text-dim); position:relative; transition:opacity 0.4s var(--ease);">
+            <div class="spin-ring"></div>
+            <div style="position:absolute; inset:0; background: radial-gradient(circle at 30% 20%, var(--accent-soft), transparent 60%); pointer-events:none;"></div>
           </div>
         </div>
       </div>
@@ -273,8 +274,8 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=8"></script>
-<script src="js/animations.js?v=8"></script>
-<script type="module" src="js/hero-3d.js?v=8"></script>
+<script src="js/main.js?v=9"></script>
+<script src="js/animations.js?v=9"></script>
+<script type="module" src="js/hero-3d.js?v=9"></script>
 </body>
 </html>

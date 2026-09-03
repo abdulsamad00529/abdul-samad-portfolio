@@ -197,6 +197,7 @@
   background: conic-gradient(from 0deg, transparent 0%, var(--accent-line) 12%, transparent 24%, transparent 100%);
   animation: ringSpin 9s linear infinite;
   opacity: 0.6;
+  pointer-events: none;
 }
 
 /* skills page: chip pop-in cascade once the parent card has revealed */
