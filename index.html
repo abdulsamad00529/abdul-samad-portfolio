@@ -108,11 +108,13 @@
           </div>
         </div>
         <div class="hero-visual reveal" style="display:flex; justify-content:center;">
-          <div class="float-mark" id="hero3dBox" style="position:relative; width:100%; max-width:340px; aspect-ratio:1; border:1px solid var(--border); border-radius:var(--r-lg); background:var(--surface); display:grid; place-items:center; overflow:hidden;">
-            <img id="hero3dFallback" src="assets/images/hero-visual.jpg" alt="Abstract illustration of a glowing node network" width="900" height="900" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity 0.4s var(--ease);">
-            <canvas id="hero3dCanvas" style="position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity 0.6s var(--ease);" aria-hidden="true"></canvas>
+          <div class="float-mark hero-engine" id="hero3dBox" aria-label="Animated neural network visualization">
+            <canvas id="hero3dCanvas" aria-hidden="true"></canvas>
+            <div class="engine-vignette" aria-hidden="true"></div>
+            <div class="engine-topline"><span><i></i> NEURAL SYSTEMS</span><span>LIVE / 01</span></div>
+            <div class="engine-core-label"><span class="engine-core-dot"></span> MODEL PIPELINE <b>ACTIVE</b></div>
+            <div class="engine-bottomline"><span>PERCEPTION</span><span>REASONING</span><span>EXECUTION</span></div>
             <div class="spin-ring"></div>
-            <div style="position:absolute; inset:0; background: radial-gradient(circle at 30% 20%, var(--accent-soft), transparent 60%); pointer-events:none;"></div>
           </div>
         </div>
       </div>
@@ -164,7 +166,7 @@
         </div>
         <div>
           <div class="display-2" style="color:var(--accent);"><span data-count-to="2">0</span></div>
-          <p class="mono-tag" style="margin-top:8px;">Concurrent engineering internships</p>
+          <p class="mono-tag" style="margin-top:8px;">Engineering internships completed</p>
         </div>
         <div>
           <div class="display-2" style="color:var(--accent);"><span data-count-to="20">0</span>+</div>
